@@ -69,6 +69,7 @@ $routes->get('Admin', static fn () => redirect()->to('/admin'));
 
 $routes->group('admin', ['namespace' => 'App\\Controllers\\Admin'], static function (RouteCollection $routes) {
     $routes->get('login', 'AuthController::login', ['as' => 'admin.login']);
+    $routes->get('csrf', '\\App\\Controllers\\CsrfTokenController::show');
     $routes->post('login', 'AuthController::attempt', ['filter' => 'csrf']);
     $routes->post('logout', 'AuthController::logout', ['filter' => ['adminauth', 'csrf']]);
 

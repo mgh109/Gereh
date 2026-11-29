@@ -16,7 +16,7 @@
  if(!loader||loader.dataset.ready)return;loader.dataset.ready='1';
  const label=document.getElementById('gereh-loading-label');
  const verifiedForms=new WeakSet(),preparingForms=new WeakSet();
- const tokenName=<?= json_encode(csrf_token(),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,tokenUrl=<?= json_encode(site_url('session/csrf'),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
+ const tokenName=<?= json_encode(csrf_token(),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,tokenUrl=<?= json_encode(site_url(preg_match('#^admin(?:/|$)#i', trim(service('request')->getPath(), '/')) ? 'admin/csrf' : 'session/csrf'),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
  let pending=false,showTimer,resetTimer,submittedForm=null,submitter=null,originalDisabled=false,previousBusy=null;
  function reset(){
   clearTimeout(showTimer);clearTimeout(resetTimer);loader.hidden=true;label.textContent='';pending=false;
